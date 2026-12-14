@@ -1,37 +1,17 @@
-# philipgrundy.github.io
+# Philip Grundy
 
-The source of my portfolio site: **https://philipgrundy.github.io**
+[philipgrundy.github.io](https://philipgrundy.github.io/) covers my work in finance, operations and business systems in Peterborough. It uses plain HTML, CSS and JavaScript. No server-side code, build step, analytics or third-party scripts are required.
 
-## What's on it
+## Personal projects
 
-- **[Suika bot](https://philipgrundy.github.io/projects/suika/)**: a bot that taught itself
-  Suika, a fruit-stacking game, through self-play. It pairs a small transformer value network
-  (PyTorch, trained with TD(λ)) with a search over possible drops, on a deterministic Rust
-  physics engine. The home page replays its best game live in the browser, using the same
-  engine compiled to WebAssembly.
-- **[Shader experiments](https://philipgrundy.github.io/projects/shaders/)**: four GLSL shaders
-  from Shadertoy, running live on a small WebGL 2 runner written for this site.
-- **[CV](https://philipgrundy.github.io/cv/PhilipGrundy_CV.pdf)** (PDF).
+The [Suika bot](https://philipgrundy.github.io/projects/suika/) page replays a recorded test game in a deterministic Rust engine compiled to WebAssembly. The [shader page](https://philipgrundy.github.io/projects/shaders/) runs four WebGL 2 examples. The site serves a [public CV](https://philipgrundy.github.io/cv/) and links to LinkedIn for contact.
 
-## How it's built
+## Local development
 
-Plain HTML, CSS and JavaScript: no frameworks, no build step and no third-party requests.
+Run these commands from the repository root. Start the server in a separate terminal and visit [the local homepage](http://127.0.0.1:8000/). The site uses root-relative paths.
 
-- **Replays are exact.** The Suika engine is deterministic, so the browser replays a recorded
-  game tick for tick on the same engine (`assets/suika/`).
-- **Shader runner** (`assets/js/shaders.js`): wraps each pass in Shadertoy's standard inputs,
-  renders Buffer A into a texture before the Image pass, and gives a buffer that reads its own
-  last frame two textures that swap each frame. Previews pause when they're off screen.
-- **Results chart** on the Suika page is drawn from the training logs by `tools/chart.py`.
-  Each test shows a 95% Wilson interval, so you can see how much of a difference is luck.
-- **Light and dark themes** follow the visitor's system setting, with a switch in the corner.
-- **Fonts:** headings use Rosario (SIL Open Font License), self-hosted as a 37 KB WOFF2.
-
-## Run it locally
-
-```bash
-python -m http.server 8000
+```sh
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then open http://localhost:8000. Links start with `/`, so opening the HTML files directly
-won't work.
+Fira Sans and Manrope are self-hosted under the SIL Open Font License. Font licences are included in `assets/fonts/`.

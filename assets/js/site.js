@@ -14,7 +14,7 @@
     const description = dark ? "Switch to light mode" : "Switch to dark mode";
     button.setAttribute("aria-label", description);
     button.setAttribute("title", description);
-    const pageColour = getComputedStyle(root).getPropertyValue("--page-bg").trim();
+    const pageColour = getComputedStyle(document.body).backgroundColor;
     for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.setAttribute("content", pageColour);
   }
 

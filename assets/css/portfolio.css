@@ -47,16 +47,11 @@ nav a,.out{padding:9px 0}
 .primary:hover{background:var(--ink)}
 .pdf{font:500 11px var(--mono);opacity:.88;margin-left:-4px}
 
-.intro{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:5%;padding:50px 0}
+.intro{padding:50px 0}
 h1{font:300 clamp(56px,5.6vw,76px)/1.07 var(--face);letter-spacing:-.045em}
 .bio>p{max-width:49ch;font-size:clamp(17px,1.37vw,19px);line-height:1.55}
 .bio .lead{font-size:clamp(20px,1.84vw,25px);font-weight:500;color:var(--accent);margin:10px 0 17px;letter-spacing:-.02em;line-height:1.24}
 .links{gap:28px;margin-top:23px}
-.city{
- --shade-wall:light-dark(#edf1ef,#213337);--stone:var(--page-bg);
- --deep:light-dark(#67847f,#92a9a6);--leaf:light-dark(#e1ebe7,#27423f);
- color:light-dark(#38605b,#84aba4);opacity:.84;width:90%;justify-self:end;
-}
 .block{border-top:1px solid var(--rule);padding:42px 0}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8%}
 h2{font-size:clamp(26px,2.3vw,32px);font-weight:400;line-height:1.16;letter-spacing:-.03em;text-wrap:balance}
@@ -70,9 +65,7 @@ h3{font-size:clamp(19px,1.6vw,22px);letter-spacing:-.017em;line-height:1.25;marg
 .extras .icon{width:19px;height:19px;color:var(--accent);margin-left:.35em;display:inline;vertical-align:-.1em}
 footer .wrap{justify-content:space-between;gap:8px;padding:20px 0;flex-wrap:wrap;border-top:1px solid var(--rule);font-size:14px}
 @media(max-width:995px){
- .intro{gap:3%;grid-template-columns:1.3fr 1fr}
  .split{gap:5%}
- .city{width:95%}
  .bio .lead{font-size:clamp(18px,2.2vw,22px)}
 }
 @media(max-width:800px){
@@ -84,7 +77,6 @@ footer .wrap{justify-content:space-between;gap:8px;padding:20px 0;flex-wrap:wrap
  .bio>p{max-width:55ch}
  .bio .lead{font-size:clamp(17px,4.6vw,22px);margin:8px 0 14px}
  .links{margin-top:19px}
- .city{display:none}
  .split{display:block}
  .block{padding:30px 0}
  .rail p{max-width:62ch}
@@ -115,7 +107,7 @@ footer .wrap{justify-content:space-between;gap:8px;padding:20px 0;flex-wrap:wrap
 }
 @media print{
  :root,:root[data-theme]{color-scheme:light}
- nav,button,.theme-toggle,.city{display:none!important}
+ nav,button,.theme-toggle{display:none!important}
  .intro,.block{display:block;padding-block:12px}
  article,.extras a{break-inside:avoid}
 }

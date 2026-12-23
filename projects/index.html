@@ -8,59 +8,54 @@
 <meta property="og:title" content="Projects · Philip Grundy">
 <meta property="og:description" content="Data science and machine learning projects, each with a write-up.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191a1d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fcfcfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#102327" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/img/favicon.svg?v=4" type="image/svg+xml">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/assets/css/site.css?v=11">
+<link rel="stylesheet" href="/assets/css/portfolio.css?v=2">
+<link rel="stylesheet" href="/assets/css/site.css?v=12">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-
-<header class="site-header">
-  <div class="wrap">
-    <div>
-      <p class="site-title site-title--small"><a href="/">Philip Grundy</a></p>
-    </div>
-    <a class="samples" href="/#experience">Experience</a>
-    <button class="theme-toggle" type="button" aria-label="Toggle colour theme" hidden><svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/></svg></button>
-  </div>
-</header>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+ <a href="/" class="location name">Philip Grundy</a>
+ <nav aria-label="Main"><a href="/#experience">Experience</a><a href="/#projects">Projects</a></nav>
+ <button class="theme-toggle" type="button" aria-label="Switch theme" hidden>
+  <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+  <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+ </button>
+</div></header>
 
 <main id="main">
   <div class="wrap">
-    <h1 class="sr-only">Projects</h1>
-    <p class="page-intro">My personal projects in machine learning and graphics.</p>
-
-    <div class="project-grid">
-      <article class="box project-card" aria-labelledby="p-suika">
-        <h2 class="box-title" id="p-suika">Suika bot</h2>
-        <div class="box-body">
-          <a class="thumb" href="/projects/suika/" aria-label="Suika bot write-up"><svg class="board-svg" viewBox="49 -6 556 720" role="img" aria-label="A Suika board from the bot's best game, packed with fruit around a watermelon"><rect class="board-bg" x="49" y="-6" width="556" height="720"/><line class="board-line" x1="55" y1="70" x2="599" y2="70"/><path class="board-wall" d="M51 24 V712 H603 V24"/><circle cx="327" cy="673.2" r="36" fill="#f4a259"/><circle cx="315.5" cy="661.7" r="10.8" fill="#fff" fill-opacity=".22"/><circle cx="265.6" cy="689.8" r="18.4" fill="#d62839"/><circle cx="259.7" cy="683.9" r="5.5" fill="#fff" fill-opacity=".22"/><circle cx="105.3" cy="675.6" r="33" fill="#7b3fa0"/><circle cx="94.7" cy="665.1" r="9.9" fill="#fff" fill-opacity=".22"/><circle cx="78.4" cy="626.8" r="23.6" fill="#f25f7a"/><circle cx="70.8" cy="619.2" r="7.1" fill="#fff" fill-opacity=".22"/><circle cx="203" cy="563.9" r="115.9" fill="#9bd770"/><circle cx="165.9" cy="526.9" r="34.8" fill="#fff" fill-opacity=".22"/><circle cx="72.4" cy="585.8" r="18.4" fill="#d62839"/><circle cx="66.6" cy="579.9" r="5.5" fill="#fff" fill-opacity=".22"/><circle cx="322" cy="621.1" r="18.4" fill="#d62839"/><circle cx="316.1" cy="615.2" r="5.5" fill="#fff" fill-opacity=".22"/><circle cx="277.1" cy="452.9" r="18.4" fill="#d62839"/><circle cx="271.2" cy="447" r="5.5" fill="#fff" fill-opacity=".22"/><circle cx="465.4" cy="573.4" r="135" fill="#2e8b3d"/><circle cx="422.2" cy="530.2" r="40.5" fill="#fff" fill-opacity=".22"/><circle cx="376.7" cy="442" r="23.6" fill="#f25f7a"/><circle cx="369.2" cy="434.5" r="7.1" fill="#fff" fill-opacity=".22"/><circle cx="563.3" cy="433.8" r="36" fill="#f4a259"/><circle cx="551.7" cy="422.3" r="10.8" fill="#fff" fill-opacity=".22"/><circle cx="454.7" cy="406.1" r="33" fill="#7b3fa0"/><circle cx="444.1" cy="395.5" r="9.9" fill="#fff" fill-opacity=".22"/><circle cx="509.5" cy="426.6" r="18.4" fill="#d62839"/><circle cx="503.6" cy="420.8" r="5.5" fill="#fff" fill-opacity=".22"/><circle cx="538.4" cy="369.7" r="33" fill="#7b3fa0"/><circle cx="527.9" cy="359.1" r="9.9" fill="#fff" fill-opacity=".22"/><circle cx="78.1" cy="486.1" r="23.6" fill="#f25f7a"/><circle cx="70.5" cy="478.6" r="7.1" fill="#fff" fill-opacity=".22"/><circle cx="113.4" cy="465.3" r="18.4" fill="#d62839"/><circle cx="107.5" cy="459.4" r="5.5" fill="#fff" fill-opacity=".22"/><circle cx="451.2" cy="289.8" r="83.6" fill="#f7a8b8"/><circle cx="424.4" cy="263" r="25.1" fill="#fff" fill-opacity=".22"/><circle cx="326.7" cy="474.3" r="36" fill="#f4a259"/><circle cx="315.1" cy="462.7" r="10.8" fill="#fff" fill-opacity=".22"/><circle cx="565" cy="264.6" r="33" fill="#7b3fa0"/><circle cx="554.4" cy="254.1" r="9.9" fill="#fff" fill-opacity=".22"/><circle cx="572.4" cy="324.5" r="23.6" fill="#f25f7a"/><circle cx="564.9" cy="316.9" r="7.1" fill="#fff" fill-opacity=".22"/><circle cx="135.3" cy="415.6" r="36" fill="#f4a259"/><circle cx="123.8" cy="404" r="10.8" fill="#fff" fill-opacity=".22"/><circle cx="254.2" cy="321.1" r="115.9" fill="#9bd770"/><circle cx="217.1" cy="284" r="34.8" fill="#fff" fill-opacity=".22"/></svg></a>
-          <p>A bot trained to play Suika Game through self-play, combining a neural network with a search over possible drops. Built on a Rust physics engine, with a live demonstration running in your browser.</p>
-          <ul class="tags"><li>Python</li><li>PyTorch</li><li>Reinforcement learning</li><li>Rust</li><li>WebAssembly</li></ul>
-          <div class="card-links"><a href="/projects/suika/">Read the write-up →</a> <a href="/projects/suika/#watch">Watch it play</a></div>
-        </div>
-      </article>
-
-      <article class="box project-card" aria-labelledby="p-shaders">
-        <h2 class="box-title" id="p-shaders">Shader experiments</h2>
-        <div class="box-body">
-          <a href="/projects/shaders/" class="thumb swatch" aria-label="View shader experiments"><svg viewBox="0 0 310 220" aria-hidden="true" fill="none" stroke-width="1.25"><path d="M-5 12C95 -105 165 370 315 30" stroke="hsl(250,75%,66%)"/><path d="M-5 17C95 -94 165 360 315 34" stroke="hsl(252,75%,66%)"/><path d="M-5 22C95 -83 165 350 315 38" stroke="hsl(254,75%,66%)"/><path d="M-5 27C95 -72 165 340 315 42" stroke="hsl(256,75%,66%)"/><path d="M-5 32C95 -61 165 330 315 46" stroke="hsl(258,75%,66%)"/><path d="M-5 37C95 -50 165 320 315 50" stroke="hsl(260,75%,66%)"/><path d="M-5 42C95 -39 165 310 315 54" stroke="hsl(262,75%,66%)"/><path d="M-5 47C95 -28 165 300 315 58" stroke="hsl(264,75%,66%)"/><path d="M-5 52C95 -17 165 290 315 62" stroke="hsl(266,75%,66%)"/><path d="M-5 57C95 -6 165 280 315 66" stroke="hsl(268,75%,66%)"/><path d="M-5 62C95 5 165 270 315 70" stroke="hsl(270,75%,66%)"/><path d="M-5 67C95 16 165 260 315 74" stroke="hsl(272,75%,66%)"/><path d="M-5 72C95 27 165 250 315 78" stroke="hsl(274,75%,66%)"/><path d="M-5 77C95 38 165 240 315 82" stroke="hsl(276,75%,66%)"/><path d="M-5 82C95 49 165 230 315 86" stroke="hsl(278,75%,66%)"/><path d="M-5 87C95 60 165 220 315 90" stroke="hsl(280,75%,66%)"/><path d="M-5 92C95 71 165 210 315 94" stroke="hsl(282,75%,66%)"/><path d="M-5 97C95 82 165 200 315 98" stroke="hsl(284,75%,66%)"/><path d="M-5 102C95 93 165 190 315 102" stroke="hsl(286,75%,66%)"/><path d="M-5 107C95 104 165 180 315 106" stroke="hsl(288,75%,66%)"/><path d="M-5 112C95 115 165 170 315 110" stroke="hsl(290,75%,66%)"/><path d="M-5 117C95 126 165 160 315 114" stroke="hsl(292,75%,66%)"/><path d="M-5 122C95 137 165 150 315 118" stroke="hsl(294,75%,66%)"/><path d="M-5 127C95 148 165 140 315 122" stroke="hsl(296,75%,66%)"/><path d="M-5 132C95 159 165 130 315 126" stroke="hsl(298,75%,66%)"/><path d="M-5 137C95 170 165 120 315 130" stroke="hsl(300,75%,66%)"/><path d="M-5 142C95 181 165 110 315 134" stroke="hsl(302,75%,66%)"/><path d="M-5 147C95 192 165 100 315 138" stroke="hsl(304,75%,66%)"/><path d="M-5 152C95 203 165 90 315 142" stroke="hsl(306,75%,66%)"/><path d="M-5 157C95 214 165 80 315 146" stroke="hsl(308,75%,66%)"/><path d="M-5 162C95 225 165 70 315 150" stroke="hsl(310,75%,66%)"/><path d="M-5 167C95 236 165 60 315 154" stroke="hsl(312,75%,66%)"/><path d="M-5 172C95 247 165 50 315 158" stroke="hsl(314,75%,66%)"/><path d="M-5 177C95 258 165 40 315 162" stroke="hsl(316,75%,66%)"/><path d="M-5 182C95 269 165 30 315 166" stroke="hsl(318,75%,66%)"/><path d="M-5 187C95 280 165 20 315 170" stroke="hsl(320,75%,66%)"/><path d="M-5 192C95 291 165 10 315 174" stroke="hsl(322,75%,66%)"/><path d="M-5 197C95 302 165 0 315 178" stroke="hsl(324,75%,66%)"/><path d="M-5 202C95 313 165 -10 315 182" stroke="hsl(326,75%,66%)"/><path d="M-5 207C95 324 165 -20 315 186" stroke="hsl(328,75%,66%)"/></svg></a>
-          <p>Four experiments in maths, motion and colour: a Mandelbrot zoom, Game of Life, rippling noise and chromatic shear. Running live in your browser, with the GLSL source alongside each one.</p>
-          <ul class="tags"><li>GLSL</li><li>WebGL 2</li><li>Procedural graphics</li></ul>
-          <div class="card-links"><a href="/projects/shaders/">Explore the live shaders →</a></div>
-        </div>
-      </article>
+    <div class="page-head">
+      <h1>Projects</h1>
+      <p class="lede">My personal projects in machine learning and graphics.</p>
     </div>
+
+    <article class="block split project" aria-labelledby="p-suika">
+      <a class="thumb" href="/projects/suika/" aria-label="Suika bot write-up"><svg class="board-svg" viewBox="49 -6 556 720" role="img" aria-label="A Suika board from the bot's best game, packed with fruit around a watermelon"><rect class="board-bg" x="49" y="-6" width="556" height="720"/><line class="board-line" x1="55" y1="70" x2="599" y2="70"/><path class="board-wall" d="M51 24 V712 H603 V24"/><circle cx="327" cy="673.2" r="36" fill="#f4a259"/><circle cx="315.5" cy="661.7" r="10.8" fill="#fff" fill-opacity=".22"/><circle cx="265.6" cy="689.8" r="18.4" fill="#d62839"/><circle cx="259.7" cy="683.9" r="5.5" fill="#fff" fill-opacity=".22"/><circle cx="105.3" cy="675.6" r="33" fill="#7b3fa0"/><circle cx="94.7" cy="665.1" r="9.9" fill="#fff" fill-opacity=".22"/><circle cx="78.4" cy="626.8" r="23.6" fill="#f25f7a"/><circle cx="70.8" cy="619.2" r="7.1" fill="#fff" fill-opacity=".22"/><circle cx="203" cy="563.9" r="115.9" fill="#9bd770"/><circle cx="165.9" cy="526.9" r="34.8" fill="#fff" fill-opacity=".22"/><circle cx="72.4" cy="585.8" r="18.4" fill="#d62839"/><circle cx="66.6" cy="579.9" r="5.5" fill="#fff" fill-opacity=".22"/><circle cx="322" cy="621.1" r="18.4" fill="#d62839"/><circle cx="316.1" cy="615.2" r="5.5" fill="#fff" fill-opacity=".22"/><circle cx="277.1" cy="452.9" r="18.4" fill="#d62839"/><circle cx="271.2" cy="447" r="5.5" fill="#fff" fill-opacity=".22"/><circle cx="465.4" cy="573.4" r="135" fill="#2e8b3d"/><circle cx="422.2" cy="530.2" r="40.5" fill="#fff" fill-opacity=".22"/><circle cx="376.7" cy="442" r="23.6" fill="#f25f7a"/><circle cx="369.2" cy="434.5" r="7.1" fill="#fff" fill-opacity=".22"/><circle cx="563.3" cy="433.8" r="36" fill="#f4a259"/><circle cx="551.7" cy="422.3" r="10.8" fill="#fff" fill-opacity=".22"/><circle cx="454.7" cy="406.1" r="33" fill="#7b3fa0"/><circle cx="444.1" cy="395.5" r="9.9" fill="#fff" fill-opacity=".22"/><circle cx="509.5" cy="426.6" r="18.4" fill="#d62839"/><circle cx="503.6" cy="420.8" r="5.5" fill="#fff" fill-opacity=".22"/><circle cx="538.4" cy="369.7" r="33" fill="#7b3fa0"/><circle cx="527.9" cy="359.1" r="9.9" fill="#fff" fill-opacity=".22"/><circle cx="78.1" cy="486.1" r="23.6" fill="#f25f7a"/><circle cx="70.5" cy="478.6" r="7.1" fill="#fff" fill-opacity=".22"/><circle cx="113.4" cy="465.3" r="18.4" fill="#d62839"/><circle cx="107.5" cy="459.4" r="5.5" fill="#fff" fill-opacity=".22"/><circle cx="451.2" cy="289.8" r="83.6" fill="#f7a8b8"/><circle cx="424.4" cy="263" r="25.1" fill="#fff" fill-opacity=".22"/><circle cx="326.7" cy="474.3" r="36" fill="#f4a259"/><circle cx="315.1" cy="462.7" r="10.8" fill="#fff" fill-opacity=".22"/><circle cx="565" cy="264.6" r="33" fill="#7b3fa0"/><circle cx="554.4" cy="254.1" r="9.9" fill="#fff" fill-opacity=".22"/><circle cx="572.4" cy="324.5" r="23.6" fill="#f25f7a"/><circle cx="564.9" cy="316.9" r="7.1" fill="#fff" fill-opacity=".22"/><circle cx="135.3" cy="415.6" r="36" fill="#f4a259"/><circle cx="123.8" cy="404" r="10.8" fill="#fff" fill-opacity=".22"/><circle cx="254.2" cy="321.1" r="115.9" fill="#9bd770"/><circle cx="217.1" cy="284" r="34.8" fill="#fff" fill-opacity=".22"/></svg></a>
+      <div>
+        <h2 id="p-suika">Suika bot</h2>
+        <p>A bot trained to play Suika Game through self-play, combining a neural network with a search over possible drops. Built on a Rust physics engine, with a live demonstration running in your browser.</p>
+        <ul class="tags"><li>Python</li><li>PyTorch</li><li>Reinforcement learning</li><li>Rust</li><li>WebAssembly</li></ul>
+        <div class="card-links"><a href="/projects/suika/">Read the write-up<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a> <a href="/projects/suika/#watch">Watch it play</a></div>
+      </div>
+    </article>
+
+    <article class="block split project" aria-labelledby="p-shaders">
+      <a href="/projects/shaders/" class="thumb swatch" aria-label="View shader experiments"><svg viewBox="0 0 310 220" aria-hidden="true" fill="none" stroke-width="1.25"><path d="M-5 12C95 -105 165 370 315 30" stroke="hsl(250,75%,66%)"/><path d="M-5 17C95 -94 165 360 315 34" stroke="hsl(252,75%,66%)"/><path d="M-5 22C95 -83 165 350 315 38" stroke="hsl(254,75%,66%)"/><path d="M-5 27C95 -72 165 340 315 42" stroke="hsl(256,75%,66%)"/><path d="M-5 32C95 -61 165 330 315 46" stroke="hsl(258,75%,66%)"/><path d="M-5 37C95 -50 165 320 315 50" stroke="hsl(260,75%,66%)"/><path d="M-5 42C95 -39 165 310 315 54" stroke="hsl(262,75%,66%)"/><path d="M-5 47C95 -28 165 300 315 58" stroke="hsl(264,75%,66%)"/><path d="M-5 52C95 -17 165 290 315 62" stroke="hsl(266,75%,66%)"/><path d="M-5 57C95 -6 165 280 315 66" stroke="hsl(268,75%,66%)"/><path d="M-5 62C95 5 165 270 315 70" stroke="hsl(270,75%,66%)"/><path d="M-5 67C95 16 165 260 315 74" stroke="hsl(272,75%,66%)"/><path d="M-5 72C95 27 165 250 315 78" stroke="hsl(274,75%,66%)"/><path d="M-5 77C95 38 165 240 315 82" stroke="hsl(276,75%,66%)"/><path d="M-5 82C95 49 165 230 315 86" stroke="hsl(278,75%,66%)"/><path d="M-5 87C95 60 165 220 315 90" stroke="hsl(280,75%,66%)"/><path d="M-5 92C95 71 165 210 315 94" stroke="hsl(282,75%,66%)"/><path d="M-5 97C95 82 165 200 315 98" stroke="hsl(284,75%,66%)"/><path d="M-5 102C95 93 165 190 315 102" stroke="hsl(286,75%,66%)"/><path d="M-5 107C95 104 165 180 315 106" stroke="hsl(288,75%,66%)"/><path d="M-5 112C95 115 165 170 315 110" stroke="hsl(290,75%,66%)"/><path d="M-5 117C95 126 165 160 315 114" stroke="hsl(292,75%,66%)"/><path d="M-5 122C95 137 165 150 315 118" stroke="hsl(294,75%,66%)"/><path d="M-5 127C95 148 165 140 315 122" stroke="hsl(296,75%,66%)"/><path d="M-5 132C95 159 165 130 315 126" stroke="hsl(298,75%,66%)"/><path d="M-5 137C95 170 165 120 315 130" stroke="hsl(300,75%,66%)"/><path d="M-5 142C95 181 165 110 315 134" stroke="hsl(302,75%,66%)"/><path d="M-5 147C95 192 165 100 315 138" stroke="hsl(304,75%,66%)"/><path d="M-5 152C95 203 165 90 315 142" stroke="hsl(306,75%,66%)"/><path d="M-5 157C95 214 165 80 315 146" stroke="hsl(308,75%,66%)"/><path d="M-5 162C95 225 165 70 315 150" stroke="hsl(310,75%,66%)"/><path d="M-5 167C95 236 165 60 315 154" stroke="hsl(312,75%,66%)"/><path d="M-5 172C95 247 165 50 315 158" stroke="hsl(314,75%,66%)"/><path d="M-5 177C95 258 165 40 315 162" stroke="hsl(316,75%,66%)"/><path d="M-5 182C95 269 165 30 315 166" stroke="hsl(318,75%,66%)"/><path d="M-5 187C95 280 165 20 315 170" stroke="hsl(320,75%,66%)"/><path d="M-5 192C95 291 165 10 315 174" stroke="hsl(322,75%,66%)"/><path d="M-5 197C95 302 165 0 315 178" stroke="hsl(324,75%,66%)"/><path d="M-5 202C95 313 165 -10 315 182" stroke="hsl(326,75%,66%)"/><path d="M-5 207C95 324 165 -20 315 186" stroke="hsl(328,75%,66%)"/></svg></a>
+      <div>
+        <h2 id="p-shaders">Shader experiments</h2>
+        <p>Four experiments in maths, motion and colour: a Mandelbrot zoom, Game of Life, rippling noise and chromatic shear. Running live in your browser, with the GLSL source alongside each one.</p>
+        <ul class="tags"><li>GLSL</li><li>WebGL 2</li><li>Procedural graphics</li></ul>
+        <div class="card-links"><a href="/projects/shaders/">Explore the live shaders<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></div>
+      </div>
+    </article>
   </div>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <p>© <span data-year>2026</span> Philip Grundy</p>
-  </div>
-</footer>
+<footer><div class="wrap"><span>© <span data-year>2026</span> Philip Grundy</span><a class="out" href="https://www.linkedin.com/in/philip-grundy-b4a55b2a1">Contact me on LinkedIn<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer>
 
 <script src="/assets/js/site.js?v=4" defer></script>
 </body>

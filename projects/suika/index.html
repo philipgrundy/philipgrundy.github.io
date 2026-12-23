@@ -8,34 +8,31 @@
 <meta property="og:title" content="Teaching a neural network to play Suika Game · Philip Grundy">
 <meta property="og:description" content="A self-play bot for the watermelon game that clears a double watermelon in about half its games.">
 <meta property="og:type" content="article">
-<meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191a1d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fcfcfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#102327" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/img/favicon.svg?v=4" type="image/svg+xml">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/assets/css/site.css?v=11">
+<link rel="stylesheet" href="/assets/css/portfolio.css?v=2">
+<link rel="stylesheet" href="/assets/css/site.css?v=12">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-
-<header class="site-header">
-  <div class="wrap">
-    <div>
-      <p class="site-title site-title--small"><a href="/">Philip Grundy</a></p>
-    </div>
-    <a class="samples" href="/#experience">Experience</a>
-    <button class="theme-toggle" type="button" aria-label="Toggle colour theme" hidden><svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/></svg></button>
-  </div>
-</header>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+ <a href="/" class="location name">Philip Grundy</a>
+ <nav aria-label="Main"><a href="/#experience">Experience</a><a href="/#projects">Projects</a></nav>
+ <button class="theme-toggle" type="button" aria-label="Switch theme" hidden>
+  <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+  <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+ </button>
+</div></header>
 
 <main id="main">
   <div class="wrap">
-    <article class="box box--narrow">
-      <p class="box-title">Project: Suika bot</p>
-      <div class="box-body">
-        <div class="prose">
-          <h1 class="article-title">Teaching a neural network to play Suika Game</h1>
-          <p class="lede">I trained a bot to play Suika Game through self-play. It combines a neural network with a search over possible drops, with the aim of merging two watermelons consistently.</p>
-        </div>
+    <article class="write-up">
+      <div class="page-head">
+        <p class="label">Project: Suika bot</p>
+        <h1>Teaching a neural network to play Suika Game</h1>
+        <p class="lede">I trained a bot to play Suika Game through self-play. It combines a neural network with a search over possible drops, with the aim of merging two watermelons consistently.</p>
 
         <div class="facts">
           <div class="fact"><span class="num">53%</span><span class="lbl">of 192 test games with a double watermelon, using a wider search</span></div>
@@ -45,10 +42,10 @@
         </div>
 
         <p class="card-links"><a href="#watch">Watch it play</a> <a href="#how">How it works</a> <a href="#results">Results</a> <a href="#learned">What I learned</a></p>
+      </div>
 
-        <div class="prose">
-          <h2 id="watch">Watch it play</h2>
-        </div>
+      <section class="block split" aria-labelledby="watch">
+        <h2 id="watch">Watch it play</h2>
         <div class="suika-player watch-player" data-suika data-wasm="/assets/suika/engine.wasm" data-game="/assets/suika/best-game.json" data-start="345" data-speed="4">
           <div class="suika-stage">
             <canvas width="556" height="720" role="img" aria-label="The Suika bot playing its best game: fruit drop into a box and merge into bigger fruit."></canvas>
@@ -63,15 +60,18 @@
           <p class="muted" data-status></p>
           <p class="muted">This is the bot's best game, replayed in your browser at 4× speed. It's not a video: the same physics engine the bot trained on runs here as WebAssembly, and because the engine is deterministic, the game plays out exactly as it did in testing.</p>
         </div>
+      </section>
 
+      <section class="block split" aria-labelledby="game">
+        <h2 id="game">The game</h2>
         <div class="prose">
-          <h2 id="game">The game</h2>
           <p>In Suika, fruit drop into a box one at a time. When two of the same fruit touch, they merge into the next size up: cherries become strawberries, and so on up to melons and watermelons. If the pile reaches the top, the game is over.</p>
           <p>Merging two watermelons clears them from the board. Building that pair takes planning: smaller fruit can block the merges needed to reach it. I focused on how often the bot could achieve this and whether it could keep playing afterwards.</p>
-
-          <h2 id="how">How it works</h2>
         </div>
+      </section>
 
+      <section class="block split" aria-labelledby="how">
+        <h2 id="how">How it works</h2>
         <figure class="diagram">
           <svg class="diagram-wide" viewBox="-4 -4 768 252" role="img" aria-label="Diagram: the game engine feeds a search over drop positions; a value network scores each resulting board; the bot plays the best move, and its games train the network.">
             <defs><marker id="arrow-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
@@ -136,8 +136,12 @@
             <li><strong>Learn from self-play.</strong> The network trains on games generated by the bot, using TD(λ) to update its predictions from later outcomes. Training also restarts from difficult saved positions and constructed endgames, giving the network more practice with situations that occur rarely in full games.</li>
           </ol>
           <p>Profiling helped reduce the cost of these experiments. A fused attention kernel and scheduling simulation work per drop made evaluation about four times faster and training about 1.75 times faster in the benchmark runs, while preserving the bot's decisions.</p>
+        </div>
+      </section>
 
-          <h2 id="results">Results</h2>
+      <section class="block split" aria-labelledby="results">
+        <h2 id="results">Results</h2>
+        <div class="prose">
           <p>For each comparison, I kept the evaluation seeds fixed and separate from training. The results below distinguish between dropping only after the pile settles and dropping while it is still moving, as well as different amounts of search.</p>
         </div>
 
@@ -182,10 +186,11 @@
           </table>
         </div>
         <p class="muted">*The 72.5% result is based on 40 games, with a 95% Wilson confidence interval of approximately 57%–84%. Turn-based tests wait for the pile to settle before each drop. Real-time tests allow drops at 0.6-second intervals while fruit are still moving. Results under these different rules should be compared separately.</p>
+      </section>
 
+      <section class="block split" aria-labelledby="learned">
+        <h2 id="learned">What I learned</h2>
         <div class="prose">
-          <h2 id="learned">What I learned</h2>
-
           <h3>1. Small numerical differences can change decisions</h3>
           <p>The network's final layer used 16-bit floating point. Around the values it produced, rounding steps of about 0.016 could erase differences between candidate moves. Ties were then broken in favour of the leftmost drop. Running that layer in 32-bit increased the double-watermelon success rate from 36.0% to 40.2% across 768 evaluation games, without retraining.</p>
 
@@ -194,29 +199,33 @@
 
           <h3>3. Small evaluations can be misleading</h3>
           <p>With 192 evaluation games and a success rate near 50%, a 95% confidence interval spans roughly seven percentage points on either side. Small differences between runs therefore need more evidence. I used larger evaluations of 576 or more games for closer comparisons and reported Wilson confidence intervals alongside the success rates.</p>
+        </div>
+      </section>
 
-          <h2 id="next">What's next</h2>
+      <section class="block split" aria-labelledby="next">
+        <h2 id="next">What's next</h2>
+        <div class="prose">
           <ul>
             <li>Train with the real-time dropping rule from the start.</li>
             <li>Test how long the bot can continue after clearing a pair of watermelons, using a longer planning horizon and practice from positions just after a clear.</li>
             <li>Test whether a larger network improves play enough to justify the extra computation.</li>
           </ul>
+        </div>
+      </section>
 
-          <h2 id="built-with">Built with</h2>
+      <section class="block split" aria-labelledby="built-with">
+        <h2 id="built-with">Built with</h2>
+        <div class="prose">
           <ul class="tags">
             <li>Rust (engine, no dependencies)</li><li>WebAssembly</li><li>Python</li><li>PyTorch</li><li>NumPy</li><li>Reinforcement learning (TD(λ))</li><li>Transformers</li>
           </ul>
         </div>
-      </div>
+      </section>
     </article>
   </div>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <p>© <span data-year>2026</span> Philip Grundy</p>
-  </div>
-</footer>
+<footer><div class="wrap"><span>© <span data-year>2026</span> Philip Grundy</span><a class="out" href="https://www.linkedin.com/in/philip-grundy-b4a55b2a1">Contact me on LinkedIn<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer>
 
 <script src="/assets/js/site.js?v=4" defer></script>
 <script src="/assets/js/suika-mini.js?v=2" defer></script>

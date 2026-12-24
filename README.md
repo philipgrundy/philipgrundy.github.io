@@ -14,4 +14,4 @@ Run these commands from the repository root. Start the server in a separate term
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Fira Sans and Manrope are self-hosted under the SIL Open Font License. Font licences are included in `assets/fonts/`.
+Fira Sans is self-hosted under the SIL Open Font License. The licence is included in `assets/fonts/`.

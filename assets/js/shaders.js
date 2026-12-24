@@ -178,6 +178,13 @@
 
     window.addEventListener("resize", () => { try { resize(); } catch (error) { fail(error); } });
 
+    // The Mandelbrot code zooms in 5x a second from one unit per pixel, so its first seconds are almost
+    // blank. Skip to where data-fit units fill the canvas: the whole shape, on any size of screen.
+    function time() {
+      const skipped = card.dataset.fit ? Math.log(canvas.width / Number(card.dataset.fit)) / Math.log(5) : 0;
+      return skipped + (card.dataset.loop ? elapsed % Number(card.dataset.loop) : elapsed);
+    }
+
     function render(pass, target, input, delta) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, target);
       gl.useProgram(pass.handle);
@@ -185,7 +192,7 @@
       gl.bindTexture(gl.TEXTURE_2D, input);
       const u = pass.uniforms;
       gl.uniform3f(u.iResolution, canvas.width, canvas.height, 1);
-      gl.uniform1f(u.iTime, card.dataset.loop ? elapsed % Number(card.dataset.loop) : elapsed);
+      gl.uniform1f(u.iTime, time());
       gl.uniform1f(u.iTimeDelta, delta);
       gl.uniform1i(u.iFrame, frame);
       gl.uniform4fv(u.iMouse, mouse);

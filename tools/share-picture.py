@@ -1,7 +1,8 @@
 """Draws the pictures shown when links to the site are shared, into assets/img/.
 
 share.png: the same dots messy and sorted, around the name and heading from index.html.
-share-suika.png, share-shaders.png: close-ups of the two drawings on the Projects page.
+share-shaders.png: a close-up of the wave drawing on the Projects page.
+(share-suika.png comes from suika-pictures.mjs.)
 Run it again if any of those change, then raise the ?v= numbers on the og:image lines.
 Usage: python tools/share-picture.py (needs Pillow)
 """
@@ -17,7 +18,7 @@ WIDTH, HEIGHT = 1200, 630
 SCALE = 4  # drawn larger, then shrunk, so the edges come out smooth
 # The site's dark colours
 PAPER, INK, ACCENT = "#102327", "#f3f5f7", "#88d8de"
-BOARD, WALL, SWATCH = "#172e33", "#a9bdca", "#1b1534"
+SWATCH = "#1b1534"
 
 
 def start(background):
@@ -119,25 +120,6 @@ def projects_drawing(pattern):
     return drawing[0], [float(n) for n in drawing[1].split()]
 
 
-def suika():
-    """The bottom of the board, filling the picture."""
-    board, (left, top, width, height) = projects_drawing(r'<svg class="board-svg"')
-    zoom = WIDTH / width
-    top += height - HEIGHT / zoom
-    image, draw = start(BOARD)
-    wall = [((x - left) * zoom * SCALE, (y - top) * zoom * SCALE) for x, y in ((51, 24), (51, 712), (603, 712), (603, 24))]
-    draw.line(wall, fill=WALL, width=round(8 * zoom * SCALE), joint="curve")
-    fruit = None
-    for x, y, r, colour, opacity in re.findall(
-            r'<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)" fill="(#\w+)"(?: fill-opacity="([\d.]+)")?/>', board):
-        if opacity:  # the shine on the fruit just drawn
-            colour = tuple(round(c + (255 - c) * float(opacity)) for c in ImageColor.getrgb(fruit))
-        else:
-            fruit = colour
-        dot(draw, (float(x) - left) * zoom, (float(y) - top) * zoom, float(r) * zoom, colour)
-    save(image, "share-suika.png")
-
-
 def shaders():
     """The middle of the wave drawing, filling the picture."""
     waves, (left, top, width, height) = projects_drawing(r'class="thumb swatch"[^>]*><svg')
@@ -157,5 +139,4 @@ def shaders():
 
 
 home()
-suika()
 shaders()

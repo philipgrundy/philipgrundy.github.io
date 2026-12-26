@@ -1,24 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teaching a neural network to play Suika Game · Philip Grundy</title>
-<meta name="description" content="How I trained a neural network to play Suika, the watermelon game, through self-play: the engine, the search, the value network, the results and what I learned measuring them.">
-<meta property="og:title" content="Teaching a neural network to play Suika Game · Philip Grundy">
-<meta property="og:description" content="A self-play bot for the watermelon game that clears a double watermelon in about half its games.">
+<title>A Suika bot that hardly ever loses · Philip Grundy</title>
+<meta name="description" content="A bot for Suika, the watermelon game. It plays live in your browser and you can take over from it. In its longest game it made 110 double watermelons and still hadn't lost.">
+<meta property="og:title" content="A Suika bot that hardly ever loses · Philip Grundy">
+<meta property="og:description" content="It plays the watermelon game live in your browser, and you can take over from it.">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://philipgrundy.github.io/assets/img/share-suika.png?v=1">
+<meta property="og:image" content="https://philipgrundy.github.io/assets/img/share-suika.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A close-up of the bot's best game: a box packed with colourful fruit">
+<meta property="og:image:alt" content="A box packed with fruit, from cherries up to a watermelon">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fcfcfa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#102327" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/img/favicon.svg?v=4" type="image/svg+xml">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/assets/css/portfolio.css?v=3">
-<link rel="stylesheet" href="/assets/css/site.css?v=12">
+<link rel="stylesheet" href="/assets/css/site.css?v=13">
+<link rel="stylesheet" href="/assets/css/suika.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,209 +32,152 @@
  </button>
 </div></header>
 
-<main id="main">
-  <div class="wrap">
-    <article class="write-up">
-      <div class="page-head">
-        <p class="label">Project: Suika bot</p>
-        <h1>Teaching a neural network to play Suika Game</h1>
-        <p class="lede">I trained a bot to play Suika Game through self-play. It combines a neural network with a search over possible drops, with the aim of merging two watermelons consistently.</p>
-
-        <div class="facts">
-          <div class="fact"><span class="num">53%</span><span class="lbl">of 192 test games with a double watermelon, using a wider search</span></div>
-          <div class="fact"><span class="num">0%</span><span class="lbl">for the rule-based baseline in 192 test games</span></div>
-          <div class="fact"><span class="num">150k+</span><span class="lbl">games of self-play training</span></div>
-          <div class="fact"><span class="num">9</span><span class="lbl">double watermelons in its best game (3,000 drops)</span></div>
-        </div>
-
-        <p class="card-links"><a href="#watch">Watch it play</a> <a href="#how">How it works</a> <a href="#results">Results</a> <a href="#learned">What I learned</a></p>
-      </div>
-
-      <section class="block split" aria-labelledby="watch">
-        <h2 id="watch">Watch it play</h2>
-        <div class="suika-player watch-player" data-suika data-wasm="/assets/suika/engine.wasm" data-game="/assets/suika/best-game.json" data-start="345" data-speed="4">
-          <div class="suika-stage">
-            <canvas width="556" height="720" role="img" aria-label="The Suika bot playing its best game: fruit drop into a box and merge into bigger fruit."></canvas>
-            <div class="suika-flash" aria-hidden="true">Double watermelon!</div>
-          </div>
-          <div class="suika-hud">
-            <span>Drop <strong data-drop>0</strong></span>
-            <span>Score <strong data-score>0</strong></span>
-            <span>Double watermelons <strong data-clears>0</strong></span>
-          </div>
-          <div class="suika-controls"><button class="btn" type="button" data-toggle>❚❚ Pause</button></div>
-          <p class="muted" data-status></p>
-          <p class="muted">This is the bot's best game, replayed in your browser at 4× speed. It's not a video: the same physics engine the bot trained on runs here as WebAssembly, and because the engine is deterministic, the game plays out exactly as it did in testing.</p>
-        </div>
-      </section>
-
-      <section class="block split" aria-labelledby="game">
-        <h2 id="game">The game</h2>
-        <div class="prose">
-          <p>In Suika, fruit drop into a box one at a time. When two of the same fruit touch, they merge into the next size up: cherries become strawberries, and so on up to melons and watermelons. If the pile reaches the top, the game is over.</p>
-          <p>Merging two watermelons clears them from the board. Building that pair takes planning: smaller fruit can block the merges needed to reach it. I focused on how often the bot could achieve this and whether it could keep playing afterwards.</p>
-        </div>
-      </section>
-
-      <section class="block split" aria-labelledby="how">
-        <h2 id="how">How it works</h2>
-        <figure class="diagram">
-          <svg class="diagram-wide" viewBox="-4 -4 768 252" role="img" aria-label="Diagram: the game engine feeds a search over drop positions; a value network scores each resulting board; the bot plays the best move, and its games train the network.">
-            <defs><marker id="arrow-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
-            <rect class="node" x="0" y="20" width="166" height="104" rx="12"/>
-            <text class="node-title" x="14" y="46">Game engine</text>
-            <text class="node-text" x="14" y="70">Rust port of the game's</text>
-            <text class="node-text" x="14" y="88">physics. Same seed and</text>
-            <text class="node-text" x="14" y="106">drops, same game.</text>
-            <rect class="node" x="198" y="20" width="166" height="104" rx="12"/>
-            <text class="node-title" x="212" y="46">Search</text>
-            <text class="node-text" x="212" y="70">Try ~32 drop spots (and</text>
-            <text class="node-text" x="212" y="88">when), then the next</text>
-            <text class="node-text" x="212" y="106">fruit for the best 4.</text>
-            <rect class="node" x="396" y="20" width="166" height="104" rx="12"/>
-            <text class="node-title" x="410" y="46">Value network</text>
-            <text class="node-text" x="410" y="70">A small transformer reads</text>
-            <text class="node-text" x="410" y="88">the fruit as tokens and</text>
-            <text class="node-text" x="410" y="106">scores each result.</text>
-            <rect class="node" x="594" y="20" width="166" height="104" rx="12"/>
-            <text class="node-title" x="608" y="46">Best move</text>
-            <text class="node-text" x="608" y="70">Drop where the network</text>
-            <text class="node-text" x="608" y="88">expects the game to</text>
-            <text class="node-text" x="608" y="106">last longest.</text>
-            <line class="arrow" x1="168" y1="72" x2="194" y2="72" marker-end="url(#arrow-w)"/>
-            <line class="arrow" x1="366" y1="72" x2="392" y2="72" marker-end="url(#arrow-w)"/>
-            <line class="arrow" x1="564" y1="72" x2="590" y2="72" marker-end="url(#arrow-w)"/>
-            <path class="arrow" d="M677 126 V190 H479 V130" marker-end="url(#arrow-w)"/>
-            <text class="loop-label" x="578" y="214" text-anchor="middle">Self-play trains the network (TD(λ))</text>
-          </svg>
-          <svg class="diagram-tall" viewBox="-4 -4 348 490" role="img" aria-label="Diagram: the game engine feeds a search over drop positions; a value network scores each resulting board; the bot plays the best move, and its games train the network.">
-            <defs><marker id="arrow-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
-            <rect class="node" x="0" y="0" width="300" height="84" rx="12"/>
-            <text class="node-title" x="14" y="26">Game engine</text>
-            <text class="node-text" x="14" y="50">Rust port of the game's physics.</text>
-            <text class="node-text" x="14" y="68">Same seed and drops, same game.</text>
-            <rect class="node" x="0" y="112" width="300" height="84" rx="12"/>
-            <text class="node-title" x="14" y="138">Search</text>
-            <text class="node-text" x="14" y="162">Simulate ~32 drop spots (and when),</text>
-            <text class="node-text" x="14" y="180">then the next fruit for the top 4.</text>
-            <rect class="node" x="0" y="224" width="300" height="84" rx="12"/>
-            <text class="node-title" x="14" y="250">Value network</text>
-            <text class="node-text" x="14" y="274">A small transformer reads the fruit</text>
-            <text class="node-text" x="14" y="292">as tokens and scores each result.</text>
-            <rect class="node" x="0" y="336" width="300" height="84" rx="12"/>
-            <text class="node-title" x="14" y="362">Best move</text>
-            <text class="node-text" x="14" y="386">Drop where the network expects</text>
-            <text class="node-text" x="14" y="404">the game to last longest.</text>
-            <line class="arrow" x1="150" y1="86" x2="150" y2="108" marker-end="url(#arrow-t)"/>
-            <line class="arrow" x1="150" y1="198" x2="150" y2="220" marker-end="url(#arrow-t)"/>
-            <line class="arrow" x1="150" y1="310" x2="150" y2="332" marker-end="url(#arrow-t)"/>
-            <path class="arrow" d="M302 378 H326 V266 H306" marker-end="url(#arrow-t)"/>
-            <text class="loop-label" x="0" y="448">Self-play: its own games train</text>
-            <text class="loop-label" x="0" y="466">the network with TD(λ).</text>
-          </svg>
-        </figure>
-
-        <div class="prose">
-          <ol>
-            <li><strong>A reproducible game engine.</strong> I built a Rust version of the game based on Matter.js physics. A deterministic engine lets me replay games from the same seed and compare candidate moves under the same conditions. The browser demonstration runs that engine through WebAssembly.</li>
-            <li><strong>Search possible moves.</strong> For each move, the bot simulates about 32 drop positions. For the four most promising positions, it also considers the next fruit. In the real-time version, it chooses <em>when</em> to drop as well, allowing it to act while the pile is still moving.</li>
-            <li><strong>Evaluate the board.</strong> A small, three-layer transformer represents each fruit as a token and uses the geometry between fruit to help predict how long the game will survive. That estimate helps the search choose between possible moves.</li>
-            <li><strong>Learn from self-play.</strong> The network trains on games generated by the bot, using TD(λ) to update its predictions from later outcomes. Training also restarts from difficult saved positions and constructed endgames, giving the network more practice with situations that occur rarely in full games.</li>
-          </ol>
-          <p>Profiling helped reduce the cost of these experiments. A fused attention kernel and scheduling simulation work per drop made evaluation about four times faster and training about 1.75 times faster in the benchmark runs, while preserving the bot's decisions.</p>
-        </div>
-      </section>
-
-      <section class="block split" aria-labelledby="results">
-        <h2 id="results">Results</h2>
-        <div class="prose">
-          <p>For each comparison, I kept the evaluation seeds fixed and separate from training. The results below distinguish between dropping only after the pile settles and dropping while it is still moving, as well as different amounts of search.</p>
-        </div>
-
-        <figure class="chart-figure">
-  <p class="chart-title" id="curve-title">Double-watermelon success rate during training</p>
-  <p class="chart-sub" id="curve-sub">Share of evaluation games with at least one double watermelon, using two drops of look-ahead. The shaded band shows a 95% Wilson confidence interval.</p>
-  <div class="chart" data-points='[{"x": 95.7, "games": 58151, "p": 0.245, "n": 192, "lo": 0.1896, "hi": 0.3104}, {"x": 201.1, "games": 75430, "p": 0.297, "n": 192, "lo": 0.2369, "hi": 0.3651}, {"x": 303.6, "games": 92231, "p": 0.281, "n": 192, "lo": 0.2222, "hi": 0.3484}, {"x": 404.6, "games": 108795, "p": 0.318, "n": 192, "lo": 0.2562, "hi": 0.3869}, {"x": 478.6, "games": 120916, "p": 0.388, "n": 384, "lo": 0.3406, "hi": 0.4376}, {"x": 603.6, "games": 141413, "p": 0.448, "n": 384, "lo": 0.399, "hi": 0.498}]' data-width="720">
-    <svg viewBox="0 0 720 300" role="img" aria-labelledby="curve-title curve-sub"><g class="grid"><line x1="46" x2="656" y1="179.3" y2="179.3"/><line x1="46" x2="656" y1="102.7" y2="102.7"/><line x1="46" x2="656" y1="26.0" y2="26.0"/></g><text x="38" y="260.0" text-anchor="end">0%</text><text x="38" y="183.3" text-anchor="end">20%</text><text x="38" y="106.7" text-anchor="end">40%</text><text x="38" y="30.0" text-anchor="end">60%</text><line class="axis-line" x1="46" x2="656" y1="256.0" y2="256.0"/><text x="46.0" y="278" text-anchor="middle">50k</text><text x="198.5" y="278" text-anchor="middle">75k</text><text x="351.0" y="278" text-anchor="middle">100k</text><text x="503.5" y="278" text-anchor="middle">125k</text><text x="656.0" y="278" text-anchor="middle">150k</text><text x="351.0" y="296" text-anchor="middle">games of self-play training</text><text class="annot" x="52" y="250.0">rule-based bot: 0%</text><line class="marker" x1="476.1" x2="476.1" y1="20" y2="256.0" stroke-dasharray="3 4"/><text class="annot" x="470.1" y="30" text-anchor="end">precision fix</text><path class="band" d="M95.7 137.0 L201.1 116.0 L303.6 122.4 L404.6 107.7 L478.6 88.2 L603.6 65.1 L603.6 103.0 L478.6 125.4 L404.6 157.8 L303.6 170.8 L201.1 165.2 L95.7 183.3 Z"/><path class="line" d="M95.7 162.1 L201.1 142.2 L303.6 148.3 L404.6 134.1 L478.6 107.3 L603.6 84.3"/><circle class="dot" cx="95.7" cy="162.1" r="4.5"/><circle class="dot" cx="201.1" cy="142.2" r="4.5"/><circle class="dot" cx="303.6" cy="148.3" r="4.5"/><circle class="dot" cx="404.6" cy="134.1" r="4.5"/><circle class="dot" cx="478.6" cy="107.3" r="4.5"/><circle class="dot" cx="603.6" cy="84.3" r="4.5"/><text class="end-label" x="613.6" y="88.3">44.8%</text><line class="cross" x1="0" x2="0" y1="26" y2="256.0" visibility="hidden"/><rect class="hit" x="34" y="26" width="634" height="230.0" fill="transparent"/></svg>
-    <div class="chart-tip" role="status"></div>
+<main id="main" class="wrap">
+ <section class="play" id="watch" aria-labelledby="title">
+  <div class="say">
+   <h1 id="title">A Suika bot that hardly ever loses</h1>
+   <p class="lede">It’s playing right now, and it isn’t a video. Your own device is working out every drop as you watch. Take over whenever you like.</p>
   </div>
-  <details>
-    <summary>Show the numbers</summary>
-    <div class="table-scroll">
-    <table>
-      <thead><tr><th class="num">Training games</th><th class="num">Test games</th><th class="num">Double watermelon</th><th class="num">95% confidence interval</th></tr></thead>
-      <tbody>
-      <tr><td class="num">58,151</td><td class="num">192</td><td class="num">24.5%</td><td class="num">19.0%–31.0%</td></tr>
-      <tr><td class="num">75,430</td><td class="num">192</td><td class="num">29.7%</td><td class="num">23.7%–36.5%</td></tr>
-      <tr><td class="num">92,231</td><td class="num">192</td><td class="num">28.1%</td><td class="num">22.2%–34.8%</td></tr>
-      <tr><td class="num">108,795</td><td class="num">192</td><td class="num">31.8%</td><td class="num">25.6%–38.7%</td></tr>
-      <tr><td class="num">120,916</td><td class="num">384</td><td class="num">38.8%</td><td class="num">34.1%–43.8%</td></tr>
-      <tr><td class="num">141,413</td><td class="num">384</td><td class="num">44.8%</td><td class="num">39.9%–49.8%</td></tr>
-      </tbody>
-    </table>
+
+  <div class="board">
+   <canvas id="board" width="568" height="792" role="img" aria-label="The bot's game: fruit falling into a box and merging into bigger fruit."></canvas>
+   <p class="flash" id="flash" aria-hidden="true">Double watermelon!</p>
+   <div class="note" id="note"><p id="note-text">Loading the bot…</p><button class="btn" id="again" type="button" hidden>Watch another game</button></div>
+   <noscript><div class="note"><p>The bot needs JavaScript to play.</p></div></noscript>
+  </div>
+
+  <div class="panel">
+   <dl class="counts">
+    <div><dt>double watermelons</dt><dd id="pairs">0</dd></div>
+    <div><dt>drops so far</dt><dd id="drops">0</dd></div>
+    <div><dt>futures tried for this one</dt><dd id="tries">–</dd></div>
+    <div><dt>time to think</dt><dd id="time">–</dd></div>
+   </dl>
+   <div class="rating"><span>What it makes of the box:</span> <strong id="mood">–</strong><span class="meter" id="meter" style="grid-column:1/-1" aria-hidden="true"></span></div>
+   <div class="controls">
+    <button class="btn primary" id="take" type="button" disabled>Take over</button>
+    <button class="btn" id="toss" type="button" disabled>Drop 5 at random</button>
+    <button class="btn" id="pause" type="button" disabled>Pause</button>
+    <button class="btn" id="new" type="button" disabled>New game</button>
+   </div>
+   <div class="options">
+    <fieldset class="speed"><legend>Speed</legend>
+     <label><input type="radio" name="speed" value="1"><span>1×</span></label>
+     <label><input type="radio" name="speed" value="2" checked><span>2×</span></label>
+     <label><input type="radio" name="speed" value="4"><span>4×</span></label>
+     <label><input type="radio" name="speed" value="8"><span>8×</span></label>
+     <label><input type="radio" name="speed" value="16"><span>16×</span></label>
+     <label><input type="radio" name="speed" value="32"><span>32×</span></label>
+    </fieldset>
+    <label class="tick"><input type="checkbox" id="plan" checked>Show what it’s thinking</label>
+   </div>
+   <p class="muted" id="hint" data-bot="The bars show how good each spot looks to it. The rings are where it expects this fruit and the next one to end up." data-you="Your turn. Point and click, or use the arrow keys and space. The bars show where the bot would go.">The bars show how good each spot looks to it. The rings are where it expects this fruit and the next one to end up.</p>
+  </div>
+  <p class="sr" id="news" aria-live="polite"></p>
+ </section>
+
+ <article class="write-up">
+  <section class="block split" aria-labelledby="game">
+   <h2 id="game">The game</h2>
+   <div>
+    <div class="prose">
+     <p>You drop fruit into a box. When two of the same touch, they merge into the next size up. If the pile gets over the line at the top, you’ve lost. (The original is at <a href="https://playsuikagame.com/">playsuikagame.com</a>.)</p>
+     <p>Two watermelons cancel each other out. That’s a double watermelon, and it’s the only way to win back real space, so it’s what the bot plays for. It doesn’t care about the score.</p>
     </div>
-  </details>
-</figure>
+    <picture><source media="(max-width:585px)" srcset="/assets/suika/ladder-phone.svg"><img class="ladder" src="/assets/suika/ladder.svg" width="1600" height="200" alt="The fruit in order of size: cherry, strawberry, grape, dekopon, persimmon, apple, pear, peach, pineapple, melon and watermelon."></picture>
+   </div>
+  </section>
 
-        <div class="prose">
-          <p>A wider search improved results without retraining the network, at the cost of more computation per move:</p>
-        </div>
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th>Same final network, different settings</th><th class="num">Test games</th><th class="num">Games with a double watermelon</th><th class="num">Double watermelons per game</th></tr></thead>
-            <tbody>
-              <tr><td>Rule-based bot (the starting point)</td><td class="num">192</td><td class="num">0%</td><td class="num">0</td></tr>
-              <tr><td>Turn-based rules, standard search</td><td class="num">192</td><td class="num">40.1%</td><td class="num">0.55</td></tr>
-              <tr><td>Turn-based rules, wider search (48 spots, top 8)</td><td class="num">192</td><td class="num">53.1%</td><td class="num">1.0</td></tr>
-              <tr><td>Real-time rules, 1 drop ahead</td><td class="num">192</td><td class="num">44.8%</td><td class="num">0.87</td></tr>
-              <tr><td>Real-time rules, 2 drops ahead</td><td class="num">40</td><td class="num">72.5%*</td><td class="num">2.3</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="muted">*The 72.5% result is based on 40 games, with a 95% Wilson confidence interval of approximately 57%–84%. Turn-based tests wait for the pile to settle before each drop. Real-time tests allow drops at 0.6-second intervals while fruit are still moving. Results under these different rules should be compared separately.</p>
-      </section>
+  <section class="block split" aria-labelledby="how">
+   <h2 id="how">How it picks a drop</h2>
+   <div class="prose">
+    <ol>
+     <li><strong>It makes a shortlist.</strong> There are 32 spots to drop from and up to five moments to do it. A small neural network looks at the box and says which ones are worth trying: about 12 when there’s plenty of room, about 48 once it fills up.</li>
+     <li><strong>It tries them out.</strong> Each one is played in an exact copy of the game, and then again with the next fruit on top. In a full box, the ten best plans go a third drop deep, for every fruit that could come.</li>
+     <li><strong>It asks a second network.</strong> That one looks at every box it could end up with and gives it a mark, from 0 for a lost game to about 4.8, for how well things are likely to go from there.</li>
+     <li><strong>It takes the best one.</strong> Then the next fruit comes, and it starts again.</li>
+    </ol>
+   </div>
+   <figure class="opened">
+    <figcaption><p><span id="futures-from">One real drop from a full box, opened up.</span> There were <span id="futures-count">48 drops</span> on its shortlist. These are some of the ways they could have turned out, from best to worst, each two drops later with the mark it got.</p><button class="btn" id="fresh" type="button" disabled>Open up its next drop</button></figcaption>
+    <ol class="futures" id="futures"></ol>
+   </figure>
+  </section>
 
-      <section class="block split" aria-labelledby="learned">
-        <h2 id="learned">What I learned</h2>
-        <div class="prose">
-          <h3>1. Small numerical differences can change decisions</h3>
-          <p>The network's final layer used 16-bit floating point. Around the values it produced, rounding steps of about 0.016 could erase differences between candidate moves. Ties were then broken in favour of the leftmost drop. Running that layer in 32-bit increased the double-watermelon success rate from 36.0% to 40.2% across 768 evaluation games, without retraining.</p>
+  <section class="block split" aria-labelledby="results">
+   <h2 id="results">How good it is</h2>
+   <div>
+    <div class="prose">
+     <p>I test every version on the same games, with the fruit coming in the same order. A test game stops after 3,000 drops, which leaves room for about nine double watermelons.</p>
+    </div>
+    <p class="chart-title count">Double watermelons per game</p>
+    <ol class="climb">
+     <li><div><h3>Rules I wrote myself</h3><p>192 games and not a single one.</p></div><div class="track" style="--n:0"><i></i><b>0</b></div></li>
+     <li><div><h3>Learning by playing</h3><p>A small network that learned from more than 100,000 of its own games, looking two drops ahead.</p></div><div class="track" style="--n:2.3"><i></i><b>2.3</b></div></li>
+     <li><div><h3>Looking further ahead</h3><p>The next network, looking three drops ahead.</p></div><div class="track" style="--n:4.6"><i></i><b>4.6</b></div></li>
+     <li><div><h3>The bot on this page</h3><p>It has the shortlist, thinks longer when the box is full, and didn’t lose any of its 40 games.</p></div><div class="track" style="--n:8.6"><i></i><b>8.6</b></div></li>
+    </ol>
+    <div class="prose count">
+     <p>So I took the limit off and let it play for an hour. It lost the first game after 20 double watermelons. In the second it had made 110, and it was still going when the hour was up.</p>
+    </div>
+   </div>
+  </section>
 
-          <h3>2. Drop timing changes the strategy</h3>
-          <p>Under the real-time rule the bot can drop before the pile settles. To check the gain wasn't simply from weighing more options, I ran a control: turn-based play with 128 drop spots, about as many options as real-time's 32 spots times 4 timings. The control reached 27.1%; real-time play reached 44.8% with the same network. This suggests that choosing when to drop helped beyond simply trying more positions. A fresh set of evaluation games also favoured the real-time version (30% vs 45%). The bot ended up dropping into a moving pile in 59% of its moves.</p>
-
-          <h3>3. Small evaluations can be misleading</h3>
-          <p>With 192 evaluation games and a success rate near 50%, a 95% confidence interval spans roughly seven percentage points on either side. Small differences between runs therefore need more evidence. I used larger evaluations of 576 or more games for closer comparisons and reported Wilson confidence intervals alongside the success rates.</p>
-        </div>
-      </section>
-
-      <section class="block split" aria-labelledby="next">
-        <h2 id="next">What's next</h2>
-        <div class="prose">
-          <ul>
-            <li>Train with the real-time dropping rule from the start.</li>
-            <li>Test how long the bot can continue after clearing a pair of watermelons, using a longer planning horizon and practice from positions just after a clear.</li>
-            <li>Test whether a larger network improves play enough to justify the extra computation.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="block split" aria-labelledby="built-with">
-        <h2 id="built-with">Built with</h2>
-        <div class="prose">
-          <ul class="tags">
-            <li>Rust (engine, no dependencies)</li><li>WebAssembly</li><li>Python</li><li>PyTorch</li><li>NumPy</li><li>Reinforcement learning (TD(λ))</li><li>Transformers</li>
-          </ul>
-        </div>
-      </section>
+  <section class="block split" aria-labelledby="better">
+   <h2 id="better">What made the difference</h2>
+   <div class="stories">
+    <article>
+     <h3>Guess first, then check</h3>
+     <p>The older version tried every spot, about 460 drops each time, but only looked further ahead for the four that seemed best at a glance. The one that turned out best was among those four only about half the time. Now a network picks the shortlist and the bot looks ahead for all of it. That plays about as well with an eighth of the work.</p>
     </article>
-  </div>
+    <article>
+     <h3>Learning from its own long thinking</h3>
+     <p>At first the network learned from its own quick games. It got much further once I let the bot think for longer, kept two million of those decisions, and taught the network to see the same thing at a glance.</p>
+    </article>
+    <article>
+     <h3>Not waiting for things to settle</h3>
+     <p>You’re allowed to drop again after 0.6 seconds, even if the fruit are still rolling. The bot does that for about 60% of its drops. Letting it took one version from a double watermelon in 27% of its games to 45%, with the same network and just as many drops to choose from.</p>
+    </article>
+    <article>
+     <h3>Checking it isn’t luck</h3>
+     <p>Even over 192 games, luck alone can move a result by five points either way. So every version gets the same fruit, and I don’t believe a small difference until it holds up over more games.</p>
+    </article>
+   </div>
+  </section>
+
+  <section class="block split" aria-labelledby="wrong">
+   <h2 id="wrong">Where it still goes wrong</h2>
+   <div class="prose">
+    <p>I went back through 816 rounds, each from one double watermelon to the next. It got through 812 of them and lost 4.</p>
+    <p>Three were slow slides into a mess, with matching fruit stuck out of each other’s reach. In the fourth, the two watermelons came to rest a few pixels apart and never touched. The box is only 4 pixels wider than the pair of them.</p>
+    <p>It’s also not good at getting out of trouble, mostly because it’s hardly ever in it. That’s what I’d work on next.</p>
+   </div>
+  </section>
+
+  <section class="block split" aria-labelledby="built">
+   <h2 id="built">What it runs on</h2>
+   <div class="stories">
+    <article>
+     <h3>The engine</h3>
+     <p>My own version of the game, written in Rust, with the physics engine of the original (Matter.js) ported and cut down to circles. The same drops always give exactly the same game, so the bot can try things out and trust what it sees.</p>
+    </article>
+    <article>
+     <h3>The networks</h3>
+     <p>Two small transformers, trained in PyTorch. Together they’re 818,000 numbers, a 3.3 MB download.</p>
+    </article>
+    <article>
+     <h3>In your browser</h3>
+     <p>The game, the networks and the search are all WebAssembly, shared between up to four threads. Nothing is sent to a server. It picks the same drop as the version on my PC 96% of the time, and the rest are toss-ups between drops that are just as good.</p>
+    </article>
+   </div>
+   <ul class="tags"><li>Rust</li><li>WebAssembly</li><li>Python</li><li>PyTorch</li><li>Reinforcement learning</li></ul>
+  </section>
+ </article>
 </main>
 
 <footer><div class="wrap"><span>© <span data-year>2026</span> Philip Grundy</span><a class="out" href="https://www.linkedin.com/in/philip-grundy-b4a55b2a1">Contact me on LinkedIn<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer>
 
 <script src="/assets/js/site.js?v=4" defer></script>
-<script src="/assets/js/suika-mini.js?v=2" defer></script>
-<script src="/assets/js/chart.js" defer></script>
+<script type="module" src="/assets/js/suika.js?v=1"></script>
 </body>
 </html>

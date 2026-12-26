@@ -4,7 +4,7 @@
 
 ## Personal projects
 
-The [Suika bot](https://philipgrundy.github.io/projects/suika/) page replays a recorded test game in a deterministic Rust engine compiled to WebAssembly. The [shader page](https://philipgrundy.github.io/projects/shaders/) runs four WebGL 2 examples. The site serves a [public CV](https://philipgrundy.github.io/cv/) and links to LinkedIn for contact.
+The [Suika bot](https://philipgrundy.github.io/projects/suika/) plays live on its page: the game engine, two small neural networks and the search run in the visitor's browser as WebAssembly, spread over a few threads. The [shader page](https://philipgrundy.github.io/projects/shaders/) runs four WebGL 2 examples. The site serves a [public CV](https://philipgrundy.github.io/cv/) and links to LinkedIn for contact.
 
 ## Local development
 
@@ -13,5 +13,7 @@ Run these commands from the repository root. Start the server in a separate term
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
 ```
+
+The bot itself (`brain.wasm` and `networks.bin` in `assets/suika/`, `suika-bot.js` and `suika-thread.js` in `assets/js/`) is built outside this repository and copied in. `node tools/suika-pictures.mjs` redraws the pictures of the fruit.
 
 Fira Sans is self-hosted under the SIL Open Font License. The licence is included in `assets/fonts/`.

@@ -1,7 +1,7 @@
 /* Project pages and the 404 page. Loads after portfolio.css, which sets the
    fonts, colours, header, footer, links and buttons for every page. */
 :root{
- /* suika-mini.js paints these on a canvas, which can't read light-dark(), so each theme has its own values. */
+ /* The Suika box. suika-view.js paints these on a canvas, which can't read light-dark(), so each theme has its own values. */
  --board-bg:#edf4f2;--board-wall:#526561;--board-line:#a85655;
 }
 :root[data-theme=dark]{--board-bg:#172e33;--board-wall:#a9bdca;--board-line:#f57b78}
@@ -50,71 +50,13 @@ ul.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 ul.tags li{margin:0;padding:2px 10px;border:1px solid var(--rule);border-radius:6px;color:var(--copy);font-size:14px}
 figure{margin:0}
 
-/* headline numbers */
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 4%;margin-top:34px}
-.fact{padding-top:14px;border-top:1px solid var(--rule)}
-.fact .num{display:block;color:var(--accent);font-size:clamp(34px,3.4vw,44px);font-weight:300;line-height:1.1;letter-spacing:-.03em}
-.fact .lbl{display:block;margin-top:5px;color:var(--copy);font-size:15px;line-height:1.45}
-
-/* tables */
-.table-scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
-th,td{padding:9px 14px 9px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
-th{font-weight:500;vertical-align:bottom}
-td{color:var(--copy)}
-th.num,td.num{padding:9px 0 9px 14px;text-align:right}
-td.num{white-space:nowrap}
-details .table-scroll{margin-top:8px}
-
-/* Suika replay */
-.suika-player{display:grid;gap:12px}
-/* Cap the board's height so the score and button stay on screen; width follows the aspect ratio. */
-.watch-player{max-width:max(350px,min(560px,62vh)*556/720)}
-.suika-stage{position:relative;width:100%;max-width:calc(min(560px,62vh)*556/720)}
-.suika-stage canvas{display:block;width:100%;height:auto;aspect-ratio:556/720;border-radius:6px;background:var(--board-bg)}
-.suika-flash{position:absolute;left:50%;top:14%;transform:translateX(-50%);padding:5px 14px;border-radius:6px;background:var(--accent);color:var(--paper);font-weight:500;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s}
-.suika-flash.show{opacity:1}
-.suika-hud{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;color:var(--copy);font:14px/1.4 var(--mono)}
-.suika-hud strong{color:var(--ink);font-weight:600}
-
-/* how-it-works diagram: wide on desktop, stacked on phones */
-.diagram svg{width:100%;height:auto}
-.diagram-tall{display:none;max-width:360px}
-@media(max-width:599px){.diagram-wide{display:none}.diagram-tall{display:block}}
-.diagram .node{fill:var(--paper);stroke:var(--rule);stroke-width:1.5}
-.diagram .node-title{fill:var(--ink);font:500 15px var(--face)}
-.diagram .node-text,.diagram .loop-label{fill:var(--copy);font:13px var(--face)}
-/* the longest line has to fit its box */
-.diagram-wide .node-text{font-size:12.5px;letter-spacing:-.01em}
-.diagram .arrow{fill:none;stroke:var(--accent);stroke-width:2}
-.diagram .arrow-head{fill:var(--accent)}
-
-/* results chart */
-.chart-title{color:var(--ink);font-weight:500}
-.chart-sub{margin:2px 0 12px;font-size:15px;line-height:1.5}
-.chart{position:relative}
-.chart svg{width:100%;height:auto;overflow:visible}
-.chart .grid line{stroke:var(--rule)}
-.chart .axis-line,.chart .marker,.chart .cross{stroke:var(--muted)}
-.chart text{fill:var(--muted);font:12px var(--face)}
-.chart .annot{fill:var(--copy)}
-.chart .band{fill:var(--accent);fill-opacity:.12}
-.chart .line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.chart .dot{fill:var(--accent);stroke:var(--page-bg);stroke-width:2}
-.chart .end-label{fill:var(--ink);font-weight:600}
-.chart-tip{position:absolute;top:4px;display:none;padding:6px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);font-size:14px;line-height:1.45;white-space:nowrap;pointer-events:none}
-.chart-tip strong{font-weight:600}
-
 /* project list */
 .thumb{display:block;align-self:start;padding:14px;border-radius:6px;background:var(--board-bg)}
-.thumb svg{width:auto;max-height:230px;margin:0 auto}
+.thumb img{display:block;width:auto;max-height:230px;margin:0 auto}
 .thumb.swatch{padding:0;overflow:hidden;background:#1b1534}
-.thumb.swatch svg{width:100%;height:auto;max-height:none}
+.thumb.swatch svg{width:100%;height:auto}
 .project p{max-width:62ch;margin-top:10px;font-size:clamp(16px,1.25vw,17px);line-height:1.59}
 .project .tags{margin-top:16px}
-.board-svg .board-bg{fill:var(--board-bg)}
-.board-svg .board-line{stroke:var(--board-line);stroke-width:2;stroke-dasharray:10 10}
-.board-svg .board-wall{fill:none;stroke:var(--board-wall);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
 
 /* shader gallery */
 .shader-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 5%;align-items:start}
@@ -132,7 +74,6 @@ details .table-scroll{margin-top:8px}
 @media(max-width:1000px){.write-up .split>figure{grid-column:1/-1}}
 @media(max-width:800px){
  .page-head{padding:33px 0 30px}
- .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 6%;margin-top:26px}
  .write-up .split>*+*,.project>*+*{margin-top:20px}
  .write-up h2{scroll-margin-top:30px}
  .shader-grid{gap:34px 5%}
@@ -141,10 +82,4 @@ details .table-scroll{margin-top:8px}
  .name{font-size:16px}
  button.btn{min-height:44px}
  .shader-grid{grid-template-columns:minmax(0,1fr)}
- /* tables: the wording gets the spare width, and the number columns stay narrow */
- table{font-size:14px}
- th.num,td.num{padding-left:8px}
- th:not(.num),td:not(.num){width:99%;min-width:112px}
- .chart text{font-size:20px}
 }
-@media(prefers-reduced-motion:reduce){.suika-flash{transition:none}}

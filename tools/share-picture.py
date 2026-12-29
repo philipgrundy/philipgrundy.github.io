@@ -1,6 +1,6 @@
 """Draws the pictures shown when links to the site are shared, into assets/img/.
 
-share.png: the same dots messy and sorted, around the name and heading from index.html.
+share.png: the same dots messy and sorted, around the name from index.html.
 share-shaders.png: a close-up of the wave drawing on the Projects page.
 (share-suika.png comes from suika-pictures.mjs.)
 Run it again if any of those change, then raise the ?v= numbers on the og:image lines.
@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 WIDTH, HEIGHT = 1200, 630
 SCALE = 4  # drawn larger, then shrunk, so the edges come out smooth
 # The site's dark colours
-PAPER, INK, ACCENT = "#102327", "#f3f5f7", "#88d8de"
+PAPER, INK = "#102327", "#f3f5f7"
 SWATCH = "#1b1534"
 
 
@@ -68,11 +68,10 @@ def write(draw, text, face, spacing, x, baseline, colour):
 def home():
     page = (ROOT / "index.html").read_text(encoding="utf-8")
     name = html.unescape(re.search(r'<h1 id="headline">(.*?)</h1>', page)[1])
-    heading = html.unescape(re.search(r'<p class="lead">(.*?)</p>', page)[1])
     # Colour, radius and how many, smallest first
     dots = [("#d62839", 9, 8), ("#7b3fa0", 12, 7), ("#f7a8b8", 15, 6),
             ("#f2c14e", 19, 5), ("#9bd770", 24, 4), ("#2e8b3d", 32, 3)]
-    top, bottom = 79, 551  # the text and the sorted dots share these edges
+    top, bottom = 79, 551  # edges of the sorted dots
     image, draw = start(PAPER)
 
     # Messy: scattered, some running off the edge
@@ -95,22 +94,12 @@ def home():
             dot(draw, left + r + i * (right - left - 2 * r) / (count - 1), y + r, r, colour)
         y += 2 * r + gap
 
-    # Name and heading, kept inside the middle square because some apps crop to it
-    big, small = font(300, 188), font(500, 50)
+    # Name, kept inside the middle square because some apps crop to it
+    big = font(300, 188)
     words = name.split()
-    block = max(place(word, big, -.045)[1] for word in words)
-    lines = [""]
-    for word in heading.split():
-        longer = f"{lines[-1]} {word}".strip()
-        if place(longer, small, -.02)[1] <= block:
-            lines[-1] = longer
-        else:
-            lines.append(word)
-    x = (WIDTH * SCALE - block) / 2
+    x = (WIDTH * SCALE - max(place(word, big, -.045)[1] for word in words)) / 2
     for i, word in enumerate(words):
-        write(draw, word, big, -.045, x, 209 + 184 * i, INK)
-    for i, line in enumerate(lines):
-        write(draw, line, small, -.02, x, bottom - 60 * (len(lines) - 1 - i), ACCENT)
+        write(draw, word, big, -.045, x, 275 + 184 * i, INK)
     save(image, "share.png")
 
 
